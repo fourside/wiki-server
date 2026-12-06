@@ -1,0 +1,27 @@
+# Copy to config.yaml (git-ignored) and edit. Paths are relative to this file.
+server:
+  host: 127.0.0.1 # keep loopback; reach it from the phone via Tailscale Serve on Windows
+  port: 8080
+  # Host headers accepted besides localhost/127.0.0.1 (DNS-rebinding protection).
+  # Add your Tailscale Serve name, e.g. mypc.tailnet-1234.ts.net
+  allowedHosts: []
+
+outputDir: ./dist # dedicated directory; must not overlap any wiki
+watchPolling: false # true only for wikis on /mnt/c (inotify events are not delivered there)
+
+wikis:
+  - id: engineering # lowercase letters, digits, '-'; used in URLs (/w/engineering/)
+    title: Engineering Wiki
+    path: /home/user/wikis/engineering
+    include: ["**/*.md"] # explicit allow-list; hidden files/dirs (.git, .obsidian, .env) are never read
+    exclude: ["raw/**", "private/**"]
+    # Images (png/jpg/jpeg/gif/webp/avif) that may be published; only those referenced from an
+    # article are copied. Default: none. SVG/HTML/PDF are never published.
+    attachments: ["attachments/**"]
+    search: true # default false
+
+  - id: personal
+    title: Personal Wiki
+    path: /home/user/wikis/personal
+    include: ["**/*.md"]
+    exclude: ["raw/**", "private/**", "journal/**"]
