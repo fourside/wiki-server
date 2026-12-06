@@ -1,4 +1,5 @@
 import { type LinkTo, renderDocument } from "../core/markdown.ts";
+import { FONT_STYLESHEETS } from "./fonts.ts";
 import { type Article, type DirNode, dirHref, type Wiki } from "../core/wiki.ts";
 
 class TrustedHtml {
@@ -41,6 +42,7 @@ function page(
 <meta name="robots" content="noindex, nofollow">
 <title>${title}</title>
 <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+${FONT_STYLESHEETS.map((href) => html`<link rel="stylesheet" href="${href}">`)}
 <link rel="stylesheet" href="/assets/style.css">
 ${scripts.map((src) => html`<script type="module" src="${src}"></script>`)}
 </head>

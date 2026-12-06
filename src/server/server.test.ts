@@ -92,6 +92,21 @@ describe("viewer server", () => {
     }
   });
 
+  test("lets browsers cache the fonts pages use, and nothing else", async () => {
+    const page = await get("/");
+    assert.equal(page.headers["cache-control"], "no-store");
+    const stylesheet = [
+      ...page.body.matchAll(/<link rel="stylesheet" href="([^"]+fonts[^"]+)"/g),
+    ][0]![1]!;
+    const css = await get(stylesheet);
+    const fontUrl = new URL(/url\(([^)]+)\)/.exec(css.body)![1]!, `http://localhost${stylesheet}`)
+      .pathname;
+    const font = await get(fontUrl);
+    assert.equal(font.status, 200);
+    assert.match(String(font.headers["cache-control"]), /max-age=\d+/);
+    assert.equal((await get(`${fontUrl}.missing`)).headers["cache-control"], "no-store");
+  });
+
   test("serves nothing outside the built site: no traversal, unpublished files or directory listings", async () => {
     for (const p of [
       "/../../etc/passwd",

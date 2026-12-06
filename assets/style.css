@@ -10,8 +10,7 @@
   --mark: #fff3a3;
   --min-tap-size: 2.75rem;
   --input-font-size-without-ios-zoom: 16px;
-  font-family:
-    -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Noto Sans JP", "Segoe UI", sans-serif;
+  font-family: "Noto Sans JP Variable", "Noto Sans JP", "Hiragino Sans", sans-serif;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

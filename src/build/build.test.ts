@@ -80,6 +80,18 @@ describe("build", () => {
     }
   });
 
+  test("bundles every font file its stylesheets refer to, with the font license", async () => {
+    const stylesheets = files.filter((f) => /^assets\/fonts\/.+\.css$/.test(f));
+    assert.ok(stylesheets.length > 0);
+    for (const css of stylesheets) {
+      const dir = path.posix.dirname(css);
+      const urls = [...(await read(css)).matchAll(/url\(([^)]+)\)/g)].map((m) => m[1]!);
+      assert.ok(urls.length > 0, css);
+      for (const url of urls) assert.ok(files.includes(path.posix.join(dir, url)), url);
+      assert.ok(files.includes(`${dir}/LICENSE`), `${dir}/LICENSE`);
+    }
+  });
+
   test("never outputs excluded, hidden, symlinked, unreferenced or active-content files", () => {
     for (const s of SECRETS) assert.ok(!text.includes(s), s);
     for (const f of files) {

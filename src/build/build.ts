@@ -14,6 +14,7 @@ import {
   type Wiki,
 } from "../core/wiki.ts";
 import { writeSearchIndex } from "../search/pagefind.ts";
+import { copyFonts } from "./fonts.ts";
 import { articlePage, dirPage, indexPage, searchPage, wikiTopPage } from "./html.ts";
 
 const ASSETS_DIR = path.join(import.meta.dirname, "../../assets");
@@ -91,6 +92,7 @@ export async function build(cfg: Config, log: Logger, verbose = false): Promise<
 
   try {
     await cp(ASSETS_DIR, path.join(staging, "assets"), { recursive: true });
+    await copyFonts(staging);
     for (const f of files) {
       const abs = path.join(staging, outPathFor(f.href));
       if (!abs.startsWith(staging + path.sep)) {

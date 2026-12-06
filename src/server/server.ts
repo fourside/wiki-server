@@ -1,5 +1,6 @@
 import http from "node:http";
 import sirv from "sirv";
+import { FONTS_URL_PREFIX } from "../build/fonts.ts";
 import type { Config } from "../config.ts";
 
 const CONTENT_SECURITY_POLICY = [
@@ -7,6 +8,7 @@ const CONTENT_SECURITY_POLICY = [
   "script-src 'self' 'wasm-unsafe-eval'",
   "style-src 'self'",
   "img-src 'self'",
+  "font-src 'self'",
   "connect-src 'self'",
   "form-action 'self'",
   "base-uri 'none'",
@@ -19,6 +21,8 @@ const SECURITY_HEADERS = {
   "Referrer-Policy": "no-referrer",
   "Cache-Control": "no-store",
 };
+
+const CACHEABLE = "public, max-age=31536000, immutable";
 
 function send(res: http.ServerResponse, status: number, body: string) {
   res.writeHead(status, { "Content-Type": "text/plain; charset=utf-8" }).end(body);
@@ -59,7 +63,14 @@ export function createViewerServer(cfg: Config, log: (msg: string) => void) {
   return {
     server,
     showSite(siteDir: string) {
-      serveSite = sirv(siteDir, { dev: false, etag: false, extensions: ["html"] });
+      serveSite = sirv(siteDir, {
+        dev: false,
+        etag: false,
+        extensions: ["html"],
+        setHeaders: (res, pathname) => {
+          if (pathname.startsWith(FONTS_URL_PREFIX)) res.setHeader("Cache-Control", CACHEABLE);
+        },
+      });
     },
     showUnavailable() {
       serveSite = undefined;
