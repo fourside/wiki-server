@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { describe, test } from "node:test";
-import { ConfigError, parseConfig } from "../src/config.ts";
-import { FIXTURES } from "./helpers.ts";
+import { ConfigError, parseConfig } from "./config.ts";
+import { FIXTURES } from "../testing/helpers.ts";
 
 const wiki = (over: object = {}) => ({
   id: "a",

@@ -11,7 +11,7 @@
     "browser": true,
     "es2024": true
   },
-  "ignorePatterns": ["tests/fixtures/wikis/**"],
+  "ignorePatterns": ["testing/fixtures/wikis/**"],
   "rules": {
     "no-await-in-loop": "off"
   }

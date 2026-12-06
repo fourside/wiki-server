@@ -3,9 +3,9 @@ import { rm } from "node:fs/promises";
 import http from "node:http";
 import net from "node:net";
 import { after, before, describe, test } from "node:test";
-import { build } from "../src/build/build.ts";
-import { createViewerServer } from "../src/server/server.ts";
-import { fixtureConfig, silentLog, tempWikis } from "./helpers.ts";
+import { build } from "../build/build.ts";
+import { createViewerServer } from "./server.ts";
+import { fixtureConfig, silentLog, tempWikis } from "../../testing/helpers.ts";
 
 let base: string;
 let viewer: ReturnType<typeof createViewerServer>;

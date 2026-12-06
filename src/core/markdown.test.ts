@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { type LinkTo, parseMarkdown, renderDocument, slugify } from "../src/core/markdown.ts";
+import { type LinkTo, parseMarkdown, renderDocument, slugify } from "./markdown.ts";
 
 const fakeLinkTo: LinkTo = (ref) =>
   ref.target === "missing"

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import path from "node:path";
 import { describe, test } from "node:test";
-import { parseConfig } from "../src/config.ts";
-import { parseMarkdown } from "../src/core/markdown.ts";
+import { parseConfig } from "../config.ts";
+import { parseMarkdown } from "./markdown.ts";
 import {
   type Article,
   diagnostics,
@@ -10,8 +10,8 @@ import {
   linkResolver,
   publishedAttachments,
   type Wiki,
-} from "../src/core/wiki.ts";
-import { FIXTURES } from "./helpers.ts";
+} from "./wiki.ts";
+import { FIXTURES } from "../../testing/helpers.ts";
 
 const config = parseConfig(
   {

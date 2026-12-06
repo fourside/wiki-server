@@ -11,7 +11,7 @@
     "build": "node src/cli/main.ts build --config ./config.yaml",
     "serve": "node src/cli/main.ts serve --config ./config.yaml",
     "typecheck": "tsc",
-    "test": "node --test 'tests/**/*.test.ts'",
+    "test": "node --test 'src/**/*.test.ts'",
     "lint": "oxlint",
     "fmt": "oxfmt",
     "fmt:check": "oxfmt --check",

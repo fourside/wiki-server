@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "printWidth": 100,
-  "ignorePatterns": ["**/*.md", "tests/fixtures/wikis/**"],
+  "ignorePatterns": ["**/*.md", "testing/fixtures/wikis/**"],
   "embeddedLanguageFormatting": "off"
 }

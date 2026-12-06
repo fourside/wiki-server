@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, test } from "node:test";
-import { createResolver } from "../src/core/resolve.ts";
+import { createResolver } from "./resolve.ts";
 
 const files = [
   { rel: "index.md" },

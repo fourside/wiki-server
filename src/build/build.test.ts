@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { mkdir, readdir, readFile, rename, rm, symlink, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { after, before, describe, test } from "node:test";
-import { build } from "../src/build/build.ts";
+import { build } from "./build.ts";
 import {
   allOutputText,
   fixtureConfig,
@@ -10,7 +10,7 @@ import {
   listFiles,
   silentLog,
   tempWikis,
-} from "./helpers.ts";
+} from "../../testing/helpers.ts";
 
 let base: string;
 let site: string;

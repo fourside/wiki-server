@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import path from "node:path";
 import { afterEach, beforeEach, describe, test } from "node:test";
 import { setTimeout as sleep } from "node:timers/promises";
-import { watchDirectories } from "../src/cli/watch.ts";
+import { watchDirectories } from "./watch.ts";
 
 const DEBOUNCE_MS = 100;
 const SETTLE_MS = 400;
