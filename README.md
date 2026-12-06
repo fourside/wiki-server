@@ -105,6 +105,15 @@ npm run check       # 型チェック・lint・整形チェック・knip・テ�
 node src/cli/main.ts build --config tests/fixtures/config.yaml   # fixture で手動確認（出力: dist-fixture/）
 ```
 
+### CI
+
+`.github/workflows/ci.yml` が push（main）と pull request で `npm ci` と `npm run check` を実行します。Node のバージョンは `.node-version` から取得します。使用する action は `gh actions-lock` でコミット SHA に固定し、`.github/workflows/actions.lock` に記録しています。`.github/workflows/` 以下（ロックファイルを含む）が変わった push / pull request では、`verify-actions-lock.yml` がロックファイルとワークフローの整合性、および固定した SHA が上流のタグと一致することを検証します。action を追加・更新したら次を実行してください。
+
+```bash
+gh actions-lock            # 固定とロックファイルの更新
+gh actions-lock --verify   # 検証のみ（CI と同じ確認）
+```
+
 `tests/fixtures/wikis/` には合成した 3 つの Wiki（日本語名、同名記事、曖昧リンク、悪意のあるタイトル・ファイル名・生 HTML、除外ディレクトリ、SVG 等）があります。シンボリックリンクはテスト時に一時コピーへ作成します。
 
 ## 設計判断
