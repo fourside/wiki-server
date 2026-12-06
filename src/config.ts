@@ -26,7 +26,6 @@ const configSchema = z.strictObject({
     })
     .default({ host: "127.0.0.1", port: 8080, allowedHosts: [] }),
   outputDir: z.string().min(1),
-  watchPolling: z.boolean().default(false),
   wikis: z.array(wikiSchema).min(1),
 });
 

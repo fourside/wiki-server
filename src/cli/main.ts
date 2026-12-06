@@ -1,11 +1,9 @@
 #!/usr/bin/env node
-import path from "node:path";
 import { parseArgs } from "node:util";
-import { watch } from "chokidar";
 import { build, type Logger } from "../build/build.ts";
 import { type Config, ConfigError, loadConfig } from "../config.ts";
-import { isHiddenName } from "../core/scan.ts";
 import { createViewerServer } from "../server/server.ts";
+import { watchDirectories } from "./watch.ts";
 
 const USAGE = `Usage:
   wiki-viewer build --config <file> [--verbose]
@@ -20,29 +18,6 @@ const log: Logger = {
 };
 
 const REBUILD_DEBOUNCE_MS = 300;
-
-function watchWikis(cfg: Config, onChange: () => void): void {
-  const isInHiddenEntry = (p: string) =>
-    cfg.wikis.some((w) => {
-      const rel = path.relative(w.root, p);
-      return !rel.startsWith("..") && rel.split(path.sep).some(isHiddenName);
-    });
-  let timer: NodeJS.Timeout | undefined;
-  watch(
-    cfg.wikis.map((w) => w.root),
-    {
-      ignoreInitial: true,
-      followSymlinks: false,
-      usePolling: cfg.watchPolling,
-      ignored: isInHiddenEntry,
-    },
-  )
-    .on("all", () => {
-      clearTimeout(timer);
-      timer = setTimeout(onChange, REBUILD_DEBOUNCE_MS);
-    })
-    .on("error", (e) => log.warn(`watch error: ${(e as Error).message}`));
-}
 
 async function serve(cfg: Config, watchMode: boolean, verbose: boolean): Promise<void> {
   const { server, showSite, showUnavailable } = createViewerServer(cfg, log.warn);
@@ -66,7 +41,12 @@ async function serve(cfg: Config, watchMode: boolean, verbose: boolean): Promise
       }
     });
   };
-  watchWikis(cfg, rebuildAfterPrevious);
+  watchDirectories(
+    cfg.wikis.map((w) => w.root),
+    REBUILD_DEBOUNCE_MS,
+    rebuildAfterPrevious,
+    (e) => log.warn(`watch error: ${e.message}`),
+  );
   log.info(`watching ${cfg.wikis.length} wiki(s) for changes`);
 }
 

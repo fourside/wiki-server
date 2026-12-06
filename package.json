@@ -19,7 +19,6 @@
     "knip": "knip"
   },
   "dependencies": {
-    "chokidar": "^6.0.0",
     "markdown-it": "^15.0.3",
     "pagefind": "^1.6.0",
     "sirv": "^3.0.2",

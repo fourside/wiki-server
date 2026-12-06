@@ -7,7 +7,6 @@ server:
   allowedHosts: []
 
 outputDir: ./dist # dedicated directory; must not overlap any wiki
-watchPolling: false # true only for wikis on /mnt/c (inotify events are not delivered there)
 
 wikis:
   - id: engineering # lowercase letters, digits, '-'; used in URLs (/w/engineering/)
