@@ -1,9 +1,8 @@
 # Copy to config.yaml (git-ignored) and edit. Paths are relative to this file.
 server:
-  host: 127.0.0.1 # keep loopback; reach it from the phone via Tailscale Serve on Windows
+  host: 127.0.0.1
   port: 8080
-  # Host headers accepted besides localhost/127.0.0.1 (DNS-rebinding protection).
-  # Add your Tailscale Serve name, e.g. mypc.tailnet-1234.ts.net
+  # Host header values accepted besides localhost / 127.0.0.1; requests to any other host get 421.
   allowedHosts: []
 
 outputDir: ./dist # dedicated directory; must not overlap any wiki
