@@ -3,3 +3,5 @@ dist/
 config.yaml
 *:Zone.Identifier
 dist-fixture/
+viewer.pid
+viewer.log

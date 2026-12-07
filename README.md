@@ -10,8 +10,11 @@ Node.js 26（`.node-version`）が必要です。
 fnm use
 npm ci
 cp config.example.yaml config.yaml   # 閲覧する Wiki を登録する
-npm run serve                        # ビルドしてから http://127.0.0.1:8080/ で配信
+npm start                            # バックグラウンドで起動（http://127.0.0.1:8080/、ログは viewer.log）
+npm stop                             # 停止
 ```
+
+`npm start` は Wiki の変更を検知して再生成します。CLI を直接使う場合は次のとおりです。
 
 | コマンド | 内容 |
 | --- | --- |
